@@ -8,6 +8,8 @@ User=zoomportal
 Group=zoomportal
 WorkingDirectory=/opt/zoom-portal/app
 EnvironmentFile=/opt/zoom-portal/.env
+# Legt /var/log/zoom-portal automatisch an (Besitzer: zoomportal) fuer das Audit-Log
+LogsDirectory=zoom-portal
 # EIN Worker, mehrere Threads: die Lizenz-Sperre gilt pro Prozess
 ExecStart=/opt/zoom-portal/venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8000 app:app
 Restart=on-failure

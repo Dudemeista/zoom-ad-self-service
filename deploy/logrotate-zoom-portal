@@ -1,0 +1,13 @@
+# Optional: Rotation der Audit-Logdatei.
+# Hinweis: Die App rotiert selbst (5 MB, 5 Sicherungen). Diese Datei ist nur
+# noetig, wenn Sie stattdessen zeitbasierte Rotation wuenschen; dann in der .env
+# AUDIT_LOG_FILE belassen und den Python-Handler ggf. auf WatchedFileHandler
+# umstellen. Kopieren nach /etc/logrotate.d/zoom-portal
+/var/log/zoom-portal/audit.log {
+    weekly
+    rotate 52
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
