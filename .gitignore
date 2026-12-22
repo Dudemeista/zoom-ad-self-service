@@ -1,0 +1,10 @@
+# Geheimnisse niemals einchecken
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,18 @@
+# systemd-Dienst. Kopieren nach /etc/systemd/system/zoom-portal.service
+[Unit]
+Description=Zoom Self-Service Portal
+After=network.target
+
+[Service]
+User=zoomportal
+Group=zoomportal
+WorkingDirectory=/opt/zoom-portal/app
+EnvironmentFile=/opt/zoom-portal/.env
+# EIN Worker, mehrere Threads: die Lizenz-Sperre gilt pro Prozess
+ExecStart=/opt/zoom-portal/venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

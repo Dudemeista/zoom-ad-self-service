@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoom-Account beantragen</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Zoom-Account beantragen</h1>
+
+    {# Lizenzanzeige mit LED: gruen = frei, rot = keine frei #}
+    {% if lic %}
+    <div class="licenses">
+      <span class="led {{ 'green' if lic.free > 0 else 'red' }}"></span>
+      <span>Lizenzen gesamt: <b>{{ lic.total }}</b> &middot;
+            frei: <b>{{ lic.free }}</b></span>
+    </div>
+    {% else %}
+    <div class="licenses">Lizenzstatus derzeit nicht verfuegbar.</div>
+    {% endif %}
+
+    {% if message %}
+    <div class="msg {{ level }}">{{ message }}</div>
+    {% endif %}
+
+    <form method="post" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>AD-Benutzername
+        <input name="username" required autofocus></label>
+      <label>Passwort
+        <input name="password" type="password" required></label>
+      <button type="submit">Anmelden &amp; Account anlegen</button>
+    </form>
+  </main>
+</body>
+</html>
