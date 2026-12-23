@@ -122,6 +122,25 @@ Ansehen: `journalctl -u zoom-portal -f` und, falls `AUDIT_LOG_FILE` gesetzt ist,
 ## 8. Test
 `https://zoom.example.com` aufrufen: Lizenzanzeige mit LED pruefen, dann mit einem Testkonto anmelden und danach das Audit-Log sowie (falls aktiv) den Posteingang pruefen.
 
+## 9. Aktualisieren
+Bei einer neuen Version des Portals auf dem Server:
+```bash
+cd /opt/zoom-portal
+sudo -u zoomportal git status          # keine lokalen Aenderungen erwartet
+sudo -u zoomportal git pull origin main
+sudo -u zoomportal venv/bin/pip install -r requirements.txt   # nur falls requirements.txt geaendert wurde
+```
+Danach `.env` mit `.env.example` vergleichen und neue Variablen ergaenzen, z.B. `LOGO_PATH` (optional, leer lassen wenn kein Logo) und `DEFAULT_LANGUAGE` (`de` oder `en`). Die `.env` wird durch `git pull` nicht ueberschrieben.
+
+Zum Schluss den Dienst neu starten und pruefen:
+```bash
+sudo systemctl restart zoom-portal
+sudo systemctl status zoom-portal
+```
+Bei Aenderungen an `deploy/nginx-zoom-portal.conf` zusaetzlich `sudo nginx -t && sudo systemctl reload nginx` ausfuehren und die Konfiguration mit der in `sites-available` vergleichen. Die Konfiguration wird nicht automatisch kopiert, weil lokale Anpassungen (Domain, Zertifikatspfade) sonst verloren gingen.
+
+Nach dem Update kurz pruefen: Login-Seite laedt, Sprachumschalter funktioniert, Testanmeldung mit einem Testkonto. Fehler lassen sich mit `journalctl -u zoom-portal -n 50` eingrenzen.
+
 ## Hinweise
 - Die Gesamtzahl der Lizenzen steht in `ZOOM_TOTAL_LICENSES` und ist manuell zu pflegen.
 - Als belegt zaehlen alle Nutzer vom Typ Licensed, auch ausstehende Einladungen.
