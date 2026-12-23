@@ -145,4 +145,3 @@ Nach dem Update kurz pruefen: Login-Seite laedt, Sprachumschalter funktioniert, 
 - Die Gesamtzahl der Lizenzen steht in `ZOOM_TOTAL_LICENSES` und ist manuell zu pflegen.
 - Als belegt zaehlen alle Nutzer vom Typ Licensed, auch ausstehende Einladungen.
 - gunicorn laeuft bewusst mit einem Worker, damit die Sperre gegen doppelte Vergabe der letzten Lizenz greift.
-- Der Code wurde noch nicht gegen ein echtes AD, Zoom oder einen Mailserver getestet. Bitte zuerst mit einem Testkonto pruefen.
