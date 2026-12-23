@@ -17,7 +17,7 @@
     {# Optionales, zentriertes Logo-Banner (nur wenn LOGO_PATH gesetzt) #}
     {% if logo_path %}
     <div class="logo-banner">
-      <img src="{{ logo_path }}" alt="Logo">
+      <img src="{{ url_for('static', filename=logo_path) }}" alt="Logo">
     </div>
     {% endif %}
 
