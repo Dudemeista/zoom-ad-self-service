@@ -1,24 +1,43 @@
 <!doctype html>
-<html lang="de">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zoom-Account beantragen</title>
+  <title>{{ t.title }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  {# Sprachumschalter oben rechts #}
+  <nav class="lang-switch">
+    <a href="?lang=de" class="{{ 'active' if lang == 'de' }}">DE</a> |
+    <a href="?lang=en" class="{{ 'active' if lang == 'en' }}">EN</a>
+  </nav>
+
   <main class="card">
-    <h1>Zoom-Account beantragen</h1>
+    {# Optionales, zentriertes Logo-Banner (nur wenn LOGO_PATH gesetzt) #}
+    {% if logo_path %}
+    <div class="logo-banner">
+      <img src="{{ logo_path }}" alt="Logo">
+    </div>
+    {% endif %}
+
+    <h1>{{ t.title }}</h1>
+
+    {# Ausklappbare Erklaerung des Portals #}
+    <details class="portal-info">
+      <summary>{{ t.info_summary }}</summary>
+      <p>{{ t.info_text }}</p>
+    </details>
 
     {# Lizenzanzeige mit LED: gruen = frei, rot = keine frei #}
     {% if lic %}
     <div class="licenses">
       <span class="led {{ 'green' if lic.free > 0 else 'red' }}"></span>
-      <span>Lizenzen gesamt: <b>{{ lic.total }}</b> &middot;
-            frei: <b>{{ lic.free }}</b></span>
+      <span>{{ t.licenses_total }}: <b>{{ lic.total }}</b> &middot;
+            {{ t.licenses_free }}: <b>{{ lic.free }}</b></span>
     </div>
     {% else %}
-    <div class="licenses">Lizenzstatus derzeit nicht verfuegbar.</div>
+    <div class="licenses">{{ t.license_unavailable }}</div>
     {% endif %}
 
     {% if message %}
@@ -27,11 +46,11 @@
 
     <form method="post" autocomplete="off">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <label>AD-Benutzername
+      <label>{{ t.label_username }}
         <input name="username" required autofocus></label>
-      <label>Passwort
+      <label>{{ t.label_password }}
         <input name="password" type="password" required></label>
-      <button type="submit">Anmelden &amp; Account anlegen</button>
+      <button type="submit">{{ t.button_submit }}</button>
     </form>
   </main>
 </body>

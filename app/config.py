@@ -36,6 +36,14 @@ ZOOM_CLIENT_ID = _required("ZOOM_CLIENT_ID")
 ZOOM_CLIENT_SECRET = _required("ZOOM_CLIENT_SECRET")
 ZOOM_TOTAL_LICENSES = int(os.environ.get("ZOOM_TOTAL_LICENSES", "0"))
 
+# --- Darstellung ------------------------------------------------------
+# Optionales Logo ueber dem Anmeldeformular (Pfad relativ zu app/static/ oder absolute URL).
+LOGO_PATH = os.environ.get("LOGO_PATH", "")
+# Standard-Sprache: "de" oder "en". Nutzer kann oben rechts umschalten.
+DEFAULT_LANGUAGE = os.environ.get("DEFAULT_LANGUAGE", "de").lower()
+if DEFAULT_LANGUAGE not in ("de", "en"):
+    DEFAULT_LANGUAGE = "de"
+
 # --- Mail-Benachrichtigung (optional) --------------------------------
 SMTP_ENABLED = _bool("SMTP_ENABLED", False)
 SMTP_HOST = os.environ.get("SMTP_HOST", "")
