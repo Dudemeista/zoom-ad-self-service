@@ -12,3 +12,21 @@ button{width:100%;padding:.7rem;background:#0b5cff;color:#fff;border:0;border-ra
 .msg.success{background:#e6f9ec;color:#146c2e}
 .msg.error{background:#fdeaea;color:#a11}
 .msg.info{background:#e8f0fe;color:#1a3c8f}
+
+/* ---- Ergaenzungen: Logo-Banner, Portal-Erklaerung, Sprachumschalter ---- */
+
+/* Farbvorgabe: Blau rgb(10, 92, 254) = #0a5cfe, Weiss = #ffffff */
+
+/* Sprachumschalter oben rechts */
+.lang-switch{position:fixed;top:1rem;right:1rem;display:flex;gap:.3rem}
+.lang-switch a{padding:.3rem .6rem;border-radius:5px;background:#fff;color:#0a5cfe;border:1px solid #0a5cfe;text-decoration:none;font-size:.85rem}
+.lang-switch a.active{background:#0a5cfe;color:#fff}
+
+/* Zentriertes Logo-Banner ueber dem Formular (nur wenn LOGO_PATH gesetzt) */
+.logo-banner{text-align:center;margin-bottom:1rem}
+.logo-banner img{max-width:70%;height:auto}
+
+/* Ausklappbare Portal-Erklaerung */
+.portal-info{margin-bottom:1rem;font-size:.9rem;color:#333}
+.portal-info summary{cursor:pointer;color:#0a5cfe;font-weight:600}
+.portal-info p{margin:.5rem 0 0}
