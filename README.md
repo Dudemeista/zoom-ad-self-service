@@ -1,3 +1,5 @@
+> **Hinweis:** Dieses Projekt (Code, Skripte und Dokumentation) wurde mit Unterstützung von KI erstellt, speziell mit **Claude** (Anthropic). Vor dem Produktivbetrieb bitte gründlich prüfen und mit einem Testkonto testen.
+
 # Zoom AD Self-Service Portal
 
 Nutzer melden sich mit ihrem AD-Konto an. Ist das Konto Mitglied einer bestimmten Gruppe und sind Lizenzen frei, wird automatisch ein Zoom-Account angelegt (Vorname, Nachname, Abteilung, E-Mail aus dem AD). Die Login-Seite zeigt Gesamt- und freie Lizenzen mit LED (gruen = frei, rot = keine frei). Nach erfolgreicher Anlage kann das Portal zusaetzlich eine Bestaetigungsmail senden; alle Vorgaenge werden in einem Audit-Log festgehalten.
@@ -46,14 +48,19 @@ sudo systemctl status zoom-portal
 
 ## 5. nginx und Zertifikat
 
+Die nginx-Konfiguration liegt im Repository unter `deploy/nginx-zoom-portal.conf`. Sie muss unter `/etc/nginx/sites-available/zoom-portal` vorhanden sein und ueber einen Symlink in `/etc/nginx/sites-enabled/` aktiviert werden.
+
 ### Variante A: Let's Encrypt (Server aus dem Internet erreichbar)
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
-sudo cp deploy/nginx-zoom-portal.conf /etc/nginx/sites-available/zoom-portal
+# Konfiguration in sites-available ablegen (Kopie aus dem Repo)
+sudo cp /opt/zoom-portal/deploy/nginx-zoom-portal.conf /etc/nginx/sites-available/zoom-portal
 sudo nano /etc/nginx/sites-available/zoom-portal   # Domain anpassen
-# Zertifikat zuerst anfordern (nginx-Config noch ohne ssl-Zeilen oder standalone):
+# Zertifikat anfordern
 sudo certbot certonly --nginx -d zoom.example.com
-sudo ln -s /etc/nginx/sites-available/zoom-portal /etc/nginx/sites-enabled/
+# Site aktivieren (Symlink sites-enabled -> sites-available)
+sudo ln -s /etc/nginx/sites-available/zoom-portal /etc/nginx/sites-enabled/zoom-portal
+sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 ```
 Certbot erneuert automatisch (`systemctl list-timers | grep certbot`).
@@ -74,7 +81,14 @@ openssl x509 -req -in zoom.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
 sudo mkdir -p /etc/ssl/zoom
 sudo cp zoom.crt zoom.key /etc/ssl/zoom/ && sudo chmod 600 /etc/ssl/zoom/zoom.key
 ```
-In `deploy/nginx-zoom-portal.conf` die Pfade auf `/etc/ssl/zoom/zoom.crt` und `zoom.key` aendern. `ca.crt` per GPO an die Clients verteilen, damit der Browser vertraut. `ca.key` sicher offline aufbewahren.
+In `deploy/nginx-zoom-portal.conf` die Pfade auf `/etc/ssl/zoom/zoom.crt` und `zoom.key` aendern. Danach sites-available/sites-enabled wie bei Variante A verlinken:
+```bash
+sudo cp /opt/zoom-portal/deploy/nginx-zoom-portal.conf /etc/nginx/sites-available/zoom-portal
+sudo ln -s /etc/nginx/sites-available/zoom-portal /etc/nginx/sites-enabled/zoom-portal
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+```
+`ca.crt` per GPO an die Clients verteilen, damit der Browser vertraut. `ca.key` sicher offline aufbewahren.
 
 ## 6. Mail-Benachrichtigung (optional)
 In der `.env` die Werte im Abschnitt `Mail-Benachrichtigung` setzen und `SMTP_ENABLED=true` eintragen:
